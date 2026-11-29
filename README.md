@@ -197,6 +197,10 @@ pip install "ragkit-dev[ui]"
 rag-kit ui                           # http://localhost:8501
 ```
 
+The UI listens on `localhost` only. To open it from another device on your
+network, run `rag-kit ui --host 0.0.0.0`; anyone on that network can then use
+it, including your API key's quota.
+
 A chat with your documents. The question box stays at the bottom of the page,
 so you can keep asking; each answer shows its sources as cards with the file,
 page, relevance and full text. Switch to **Sources only** to see the matching
@@ -359,7 +363,7 @@ override both. The ones you're most likely to change:
 | -------- | ------- | ------------ |
 | `GOOGLE_API_KEY` | – | your Gemini key |
 | `EMBEDDING_PROVIDER` | `huggingface` | `huggingface` (local) or `google` (Gemini) |
-| `LLM_MODEL` | `gemini-2.5-flash` | the Gemini model that writes answers |
+| `LLM_MODEL` | `gemini-flash-lite-latest` | the Gemini model that writes answers |
 | `QDRANT_PATH` | – | folder for the local vector store, e.g. `qdrant_data` |
 | `COLLECTION_NAME` | `pdf_rag` | which collection to read and write |
 | `PDF_PATH` | `data/sample.pdf` | the file `rag-kit ingest` uses with no arguments |
@@ -372,7 +376,7 @@ override both. The ones you're most likely to change:
 | Variable | Default | What it does |
 | -------- | ------- | ------------ |
 | `GOOGLE_API_KEY` | – | Gemini key (answers; also embeddings when the provider is `google`) |
-| `LLM_MODEL` | `gemini-2.5-flash` | Gemini model for answers |
+| `LLM_MODEL` | `gemini-flash-lite-latest` | Gemini model for answers |
 | `TEMPERATURE` | `0.2` | LLM temperature |
 | `EMBEDDING_PROVIDER` | `huggingface` | `huggingface` (local) or `google` |
 | `EMBEDDING_MODEL` | `BAAI/bge-m3` | 1024 dimensions; `models/gemini-embedding-001` for `google` |

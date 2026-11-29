@@ -272,6 +272,13 @@ def test_ui_runs_the_packaged_streamlit_app(captured_launch):
     assert app.is_file() and app.name == "app.py"
     assert Path(rag_kit.__file__).resolve().parent / "ui" == app.resolve().parent
     assert cmd[cmd.index("--client.toolbarMode") + 1] == "minimal"   # no "Deploy" button
+    assert cmd[cmd.index("--server.address") + 1] == "localhost"     # not the whole network
+
+
+def test_ui_host_can_be_chosen(captured_launch):
+    assert cli.main(["ui", "--host", "0.0.0.0"]) == 0
+    [(cmd, _env)] = captured_launch
+    assert cmd[cmd.index("--server.address") + 1] == "0.0.0.0"
 
 
 # --- documents --json -------------------------------------------------------------

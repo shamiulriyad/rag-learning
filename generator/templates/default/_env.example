@@ -7,7 +7,8 @@
 # --- Gemini: writes the answers (rag-kit ask / serve){{GEMINI_EMBEDDING_NOTE}} ---
 # Get a key at https://aistudio.google.com/app/apikey and paste it after "=".
 GOOGLE_API_KEY=
-LLM_MODEL=gemini-2.5-flash
+# A -latest alias follows Google's current model, so it is not retired under you.
+LLM_MODEL=gemini-flash-lite-latest
 
 # --- Embeddings ({{EMBEDDINGS_LABEL}}) ---
 # Changing the provider or model later needs a new COLLECTION_NAME or

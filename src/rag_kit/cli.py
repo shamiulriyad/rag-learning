@@ -395,6 +395,7 @@ def cmd_ui(args) -> int:
         # toolbarMode=minimal hides Streamlit's own "Deploy" button, which has nothing to
         # do with rag-kit and confuses people trying the UI.
         return subprocess.call([sys.executable, "-m", "streamlit", "run", str(path),
+                                "--server.address", args.host,
                                 "--server.port", str(args.port),
                                 "--client.toolbarMode", "minimal"], env=env)
 
@@ -452,6 +453,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_serve)
 
     p = sub.add_parser("ui", parents=[common], help="run the Streamlit test UI")
+    # localhost only by default, like `serve`: Streamlit would otherwise listen on every
+    # network interface and print the machine's LAN and public addresses.
+    p.add_argument("--host", default="localhost")
     p.add_argument("--port", type=int, default=8501)
     p.set_defaults(func=cmd_ui)
     return parser

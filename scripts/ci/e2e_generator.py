@@ -170,6 +170,10 @@ class Runner:
         )
         code, out = self.run([self.tool(project, "rag-kit"), "--help"], cwd=project)
         expect(code == 0, f"{name}: rag-kit --help", out)
+        # The README's `pip install "ragkit-dev[ui]"` needs pip inside .venv (uv adds it
+        # only with --seed).
+        code, out = self.run([self.tool(project, "python"), "-m", "pip", "--version"], cwd=project)
+        expect(code == 0 and ".venv" in out, f"{name}: .venv has its own pip", out)
         code, out = self.run([self.tool(project, "rag-kit"), "check"], cwd=project)
         expect(
             code == 0 and "[warn] .env" in out and "cp .env.example .env" in out,

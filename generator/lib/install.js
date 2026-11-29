@@ -74,7 +74,7 @@ export function installPlan({ platform, pythonExecutable, useUv, embeddings, gpu
 
   const steps = [];
   steps.push(useUv
-    ? { label: "Create .venv (uv)", command: "uv", args: ["venv", ".venv", "--python", pythonExecutable] }
+    ? { label: "Create .venv (uv)", command: "uv", args: ["venv", ".venv", "--seed", "--python", pythonExecutable] }
     : { label: "Create .venv", command: pythonExecutable, args: ["-m", "venv", ".venv"] });
 
   if (embeddings === "local" && platform === "linux" && !gpu) {
