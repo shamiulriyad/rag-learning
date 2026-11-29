@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3 (2026-11-29)
 
 Fixes for problems a first-time user hits today.
 
