@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+Fixes for problems a first-time user hits today.
+
+- **Default model:** `LLM_MODEL` now defaults to `gemini-flash-lite-latest`
+  (settings, `.env.example` and the generator's template). The old default,
+  `gemini-2.5-flash`, is no longer available to new API keys, so `rag-kit ask`
+  failed with `404 NOT_FOUND` for them. Existing projects keep whatever their
+  `.env` sets; if yours says `gemini-2.5-flash` and answers fail with 404,
+  change it.
+- **Generator:** with uv, the project's `.venv` is created with `--seed`, so it
+  contains pip. Before, `pip install "ragkit-dev[ui]"` in an activated project
+  either failed or installed into a different Python found on `PATH`.
+- **UI:** `rag-kit ui` listens on `localhost` only, like `rag-kit serve`, and
+  no longer prints the machine's network and public addresses. A new `--host`
+  option opens it to the network on purpose (`--host 0.0.0.0`).
+
 ## 0.1.2 (2026-11-26)
 
 A new chat UI, and cleaner ingestion of typeset books.

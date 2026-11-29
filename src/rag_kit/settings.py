@@ -43,6 +43,9 @@ SETTING_NAMES = frozenset({
 # Marks a project folder. Only its presence matters for now; the contents are
 # reserved for future settings.
 PROJECT_MARKER = "rag-kit.toml"
+# A "-latest" alias: Google moves it to its current model, while fixed names such as
+# gemini-2.5-flash are retired for new API keys (they then answer 404 NOT_FOUND).
+DEFAULT_LLM_MODEL = "gemini-flash-lite-latest"
 
 _PACKAGE_DIR = Path(__file__).resolve().parent
 
@@ -152,7 +155,7 @@ class Settings:
     min_score: Optional[float] = None
 
     # --- Step 10: Gemini LLM ------------------------------------------------
-    llm_model: str = "gemini-2.5-flash"
+    llm_model: str = DEFAULT_LLM_MODEL
     temperature: float = 0.2
 
     @classmethod
@@ -194,7 +197,7 @@ class Settings:
             collection_name=env.text("COLLECTION_NAME", "pdf_rag"),
             top_k=env.integer("TOP_K", "4"),
             min_score=env.number("MIN_SCORE", "0") if min_score else None,
-            llm_model=env.text("LLM_MODEL", "gemini-2.5-flash"),
+            llm_model=env.text("LLM_MODEL", DEFAULT_LLM_MODEL),
             temperature=env.number("TEMPERATURE", "0.2"),
         )
 

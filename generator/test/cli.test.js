@@ -116,7 +116,7 @@ test("install: python and uv are found first, then files, then the steps in the 
   const target = path.join(work, "installed");
   const steps = calls.filter((c) => c.cwd === target).map((c) => [c.command, ...c.args].join(" "));
   assert.deepEqual(steps, [
-    "uv venv .venv --python C:\\Py311\\python.exe",
+    "uv venv .venv --seed --python C:\\Py311\\python.exe",
     "uv pip install --python .venv\\Scripts\\python.exe -r requirements.txt",
   ]);
   assert.ok(calls.filter((c) => c.cwd === target).every((c) => c.env.UV_PYTHON_DOWNLOADS === "never"));

@@ -65,7 +65,7 @@ test("a legacy rag-kit requirement is refused, never turned into a malformed spe
 
 test("linux + local + uv: CPU-only torch first, then requirements.txt", () => {
   assert.deepEqual(plan({ platform: "linux", useUv: true, embeddings: "local" }), [
-    "uv venv .venv --python /usr/bin/python3.11",
+    "uv venv .venv --seed --python /usr/bin/python3.11",
     `uv pip install --python .venv/bin/python torch --index-url ${CPU_TORCH_INDEX}`,
     "uv pip install --python .venv/bin/python -r requirements.txt",
   ]);
@@ -102,7 +102,7 @@ test("windows paths", () => {
   ]);
   assert.deepEqual(plan({ platform: "win32", useUv: true, embeddings: "local",
     pythonExecutable: "C:\\Py311\\python.exe" }), [
-    "uv venv .venv --python C:\\Py311\\python.exe",
+    "uv venv .venv --seed --python C:\\Py311\\python.exe",
     "uv pip install --python .venv\\Scripts\\python.exe -r requirements.txt",
   ]);
 });
@@ -110,7 +110,7 @@ test("windows paths", () => {
 test("--package-spec installs the given package instead of requirements.txt", () => {
   assert.deepEqual(plan({ platform: "win32", useUv: true, embeddings: "gemini", pythonExecutable: "C:\\py.exe",
     packageSpec: "C:\\dist\\ragkit_dev-0.1.0-py3-none-any.whl" }), [
-    "uv venv .venv --python C:\\py.exe",
+    "uv venv .venv --seed --python C:\\py.exe",
     "uv pip install --python .venv\\Scripts\\python.exe C:\\dist\\ragkit_dev-0.1.0-py3-none-any.whl[gemini]",
   ]);
 });
