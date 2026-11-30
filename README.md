@@ -33,8 +33,13 @@ a 21-minute walkthrough from an empty folder to a working app (rag-kit 0.1.3).
 
 ## Example
 
-A 296-page programming book, indexed and then asked a question (output
-shortened):
+In the browser UI: a question, the answer with its [S1] tags, then the source
+cards with the file, page and relevance:
+
+![rag-kit answering a question in the browser UI, with source cards](https://raw.githubusercontent.com/shamiulriyad/rag-learning/main/docs/demo.gif)
+
+From the command line, a 296-page programming book, indexed and then asked a
+question (output shortened):
 
 ```text
 $ rag-kit ingest data/book.pdf
