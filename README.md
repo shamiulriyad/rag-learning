@@ -15,6 +15,11 @@ or `.md`). It splits them into chunks and stores them in a vector database
 Gemini writes an answer from those chunks only. Each claim in the answer is
 tagged `[S1]`, `[S2]`… so you can check it against the source.
 
+**Video tutorial:** [Build a RAG app that cites its sources](https://youtu.be/A-WEqsv8jvw),
+a 21-minute walkthrough from an empty folder to a working app (rag-kit 0.1.3).
+
+[![Video tutorial: Build a RAG app that cites its sources](https://img.youtube.com/vi/A-WEqsv8jvw/maxresdefault.jpg)](https://youtu.be/A-WEqsv8jvw)
+
 > **New to RAG?** RAG (retrieval-augmented generation) means the AI first
 > *looks up* the relevant parts of your documents, then *writes* the answer
 > from them. It answers from your files instead of from memory, and it tells
